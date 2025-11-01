@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vitals Monitor</title>
+    <link rel="stylesheet" href="./assets/style.css" />
+</head>
+<body>
+<header class="container">
+    <h1>Détection des signes vitaux</h1>
+    <div class="source">
+        <label for="sheetUrl">Source CSV (Google Sheet publié) :</label>
+        <input id="sheetUrl" type="url" placeholder="https://docs.google.com/.../pub?output=csv" />
+        <button id="useSheet">Utiliser</button>
+        <button id="useLocal">Local JSON</button>
+    </div>
+</header>
+
+<main class="container grid">
+    <section class="card">
+        <h2>Statut</h2>
+        <div id="statusBadge" class="badge">Inconnu</div>
+        <p id="statusText" class="muted">En attente de données…</p>
+    </section>
+
+    <section class="card">
+        <h2>Dernière mesure</h2>
+        <div class="last">
+            <div><span class="label">Pouls</span><span id="lastBpm" class="value">—</span></div>
+            <div><span class="label">Horodatage</span><span id="lastTs" class="value">—</span></div>
+            <div><span class="label">Unité</span><span id="unit" class="value">bpm</span></div>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Stats</h2>
+        <div class="stats">
+            <div><span class="label">Min</span><span id="minVal" class="value">—</span></div>
+            <div><span class="label">Moyenne</span><span id="avgVal" class="value">—</span></div>
+            <div><span class="label">Max</span><span id="maxVal" class="value">—</span></div>
+            <div><span class="label">Échantillons</span><span id="countVal" class="value">—</span></div>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Historique</h2>
+        <div id="sparkline" class="sparkline" aria-label="petit graphe"></div>
+    </section>
+</main>
+
+<footer class="container muted small">
+    Publie ton Google Sheet en CSV et colle l’URL. Sinon utilise le JSON local.
+</footer>
+
+<script type="module" src="./assets/app.js"></script>
+</body>
+</html>
